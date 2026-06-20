@@ -1,0 +1,399 @@
+/* ========================================
+   KusuluDB v1.0 — MySQL Terminal Portfolio
+   style.css
+   ======================================== */
+
+/* ── Reset & Base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --green:        #00ff41;
+  --green-dim:    #00cc33;
+  --green-faint:  #004d14;
+  --green-glow:   rgba(0, 255, 65, 0.15);
+  --yellow:       #ffdd57;
+  --cyan:         #00e5ff;
+  --red:          #ff4444;
+  --orange:       #ff9800;
+  --white:        #e8e8e8;
+  --bg:           #000000;
+  --bg2:          #0a0a0a;
+  --bg3:          #111111;
+  --border:       #1a4a1a;
+  --border-dim:   #0d2b0d;
+  --font:         'JetBrains Mono', 'Courier New', Courier, monospace;
+  --fs-sm:        0.72rem;
+  --fs-base:      0.88rem;
+  --fs-md:        1rem;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--green);
+  font-family: var(--font);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--green-dim); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--green); }
+
+/* ========================================
+   BOOT SCREEN
+   ======================================== */
+#boot-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 2rem;
+}
+
+#boot-content {
+  width: 100%;
+  max-width: 700px;
+}
+
+#mysql-logo {
+  color: var(--green);
+  font-size: clamp(0.35rem, 1.5vw, 0.78rem);
+  line-height: 1.15;
+  margin-bottom: 2rem;
+  white-space: pre;
+  text-shadow: 0 0 8px var(--green);
+  animation: flicker 4s infinite;
+}
+
+@keyframes flicker {
+  0%, 95%, 100% { opacity: 1; }
+  96% { opacity: 0.85; }
+  97% { opacity: 1; }
+  98% { opacity: 0.9; }
+}
+
+#boot-log {
+  color: var(--green-dim);
+  font-size: var(--fs-sm);
+  min-height: 180px;
+  margin-bottom: 1.5rem;
+  line-height: 1.8;
+}
+
+#boot-log .ok    { color: var(--green); }
+#boot-log .warn  { color: var(--yellow); }
+#boot-log .info  { color: var(--cyan); }
+#boot-log .err   { color: var(--red); }
+
+#boot-progress-bar {
+  width: 100%;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+#boot-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--green-dim), var(--green));
+  border-radius: 2px;
+  transition: width 0.15s ease;
+  box-shadow: 0 0 8px var(--green);
+}
+
+/* ========================================
+   TERMINAL WRAPPER
+   ======================================== */
+#terminal-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  width: 100vw;
+  background: var(--bg);
+}
+
+#terminal-wrapper.hidden {
+  display: none;
+}
+
+/* ── Title Bar ── */
+#title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg3);
+  border-bottom: 1px solid var(--border);
+  padding: 0.45rem 1rem;
+  flex-shrink: 0;
+  gap: 1rem;
+}
+
+#window-controls {
+  display: flex;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  cursor: default;
+}
+
+.dot.red    { background: #ff5f57; box-shadow: 0 0 4px #ff5f57; }
+.dot.yellow { background: #febc2e; box-shadow: 0 0 4px #febc2e; }
+.dot.green  { background: #28c840; box-shadow: 0 0 4px #28c840; }
+
+#title-text {
+  font-size: var(--fs-sm);
+  color: var(--green-dim);
+  letter-spacing: 0.04em;
+  flex: 1;
+  text-align: center;
+}
+
+#title-right {
+  font-size: var(--fs-sm);
+  color: #2a5c2a;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* ── Terminal Body ── */
+#terminal {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 1.2rem 1.4rem 1rem;
+  display: flex;
+  flex-direction: column;
+  scroll-behavior: smooth;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 22px,
+      rgba(0, 255, 65, 0.015) 22px,
+      rgba(0, 255, 65, 0.015) 23px
+    ),
+    var(--bg);
+}
+
+/* scanline overlay */
+#terminal::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+#output {
+  flex: 1;
+}
+
+/* ── Output Lines ── */
+.output-line {
+  display: block;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.65;
+  animation: fadeIn 0.12s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(2px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.output-line.echo     { color: var(--green); }
+.output-line.result   { color: var(--white); }
+.output-line.sql      { color: var(--cyan); font-style: italic; }
+.output-line.timing   { color: #2a7a2a; font-size: var(--fs-sm); }
+.output-line.error    { color: var(--red); }
+.output-line.warn     { color: var(--yellow); }
+.output-line.info     { color: var(--cyan); }
+.output-line.success  { color: var(--green); }
+.output-line.header   { color: var(--green); font-weight: 700; }
+.output-line.blank    { color: transparent; user-select: none; }
+.output-line.dim      { color: #1f5c1f; }
+.output-line.mysql-prompt { color: var(--green-dim); }
+
+/* ── Tables ── */
+.output-line.table-row { color: var(--white); font-family: var(--font); }
+.output-line.table-head { color: var(--yellow); font-weight: 600; }
+.output-line.table-sep  { color: var(--border); }
+.output-line.table-foot { color: var(--green-dim); font-size: var(--fs-sm); }
+
+/* ── Input Line ── */
+#input-line {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0;
+  margin-top: 0.2rem;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.prompt {
+  color: var(--green);
+  white-space: nowrap;
+  font-weight: 600;
+  flex-shrink: 0;
+  text-shadow: 0 0 6px var(--green);
+}
+
+#input-wrapper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+#input-display {
+  color: var(--green);
+  white-space: pre;
+  pointer-events: none;
+}
+
+.cursor {
+  color: var(--green);
+  animation: blink 1s step-end infinite;
+  text-shadow: 0 0 8px var(--green);
+  flex-shrink: 0;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+#cmd-input {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: transparent;
+  caret-color: transparent;
+  font-family: var(--font);
+  font-size: var(--fs-base);
+  z-index: 10;
+}
+
+/* ── Mobile Shortcuts ── */
+#mobile-shortcuts {
+  display: none;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.6rem 1rem 0.8rem;
+  background: var(--bg3);
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.shortcut-btn {
+  background: var(--bg);
+  border: 1px solid var(--green-dim);
+  color: var(--green);
+  font-family: var(--font);
+  font-size: var(--fs-sm);
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background 0.15s, box-shadow 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.shortcut-btn:hover,
+.shortcut-btn:active {
+  background: var(--green-faint);
+  box-shadow: 0 0 6px var(--green-glow);
+}
+
+/* ── Glow Effects ── */
+.glow {
+  text-shadow: 0 0 10px var(--green), 0 0 20px var(--green-dim);
+}
+
+/* ── Typing Animation ── */
+@keyframes typing-cursor {
+  0%, 100% { border-right-color: var(--green); }
+  50%       { border-right-color: transparent; }
+}
+
+/* ── Welcome Box ── */
+.welcome-box {
+  display: block;
+  color: var(--green);
+  border-left: 3px solid var(--green-dim);
+  padding-left: 1rem;
+  margin: 0.5rem 0;
+}
+
+/* ── HELP Table ── */
+.help-cmd  { color: var(--yellow); font-weight: 700; }
+.help-desc { color: var(--white); }
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 768px) {
+  #title-right { display: none; }
+  #title-text  { font-size: 0.65rem; }
+
+  #terminal {
+    padding: 0.8rem 0.8rem 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  #mobile-shortcuts {
+    display: flex;
+  }
+
+  #mysql-logo {
+    font-size: clamp(0.22rem, 2.8vw, 0.55rem);
+  }
+
+  .output-line {
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 400px) {
+  #terminal { padding: 0.6rem 0.6rem 0.4rem; }
+  .output-line { font-size: 0.72rem; }
+}
+
+/* ── Utility ── */
+.hidden { display: none !important; }
+.mt { margin-top: 0.5rem; }

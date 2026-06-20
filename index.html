@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VishalDB v1.0 — MySQL Portfolio Terminal</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Boot Screen -->
+  <div id="boot-screen">
+    <div id="boot-content">
+      <div id="boot-logo">
+        <pre id="mysql-logo"></pre>
+      </div>
+      <div id="boot-log"></div>
+      <div id="boot-progress-bar">
+        <div id="boot-progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terminal Window -->
+  <div id="terminal-wrapper" class="hidden">
+    <!-- Title Bar -->
+    <div id="title-bar">
+      <div id="window-controls">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <div id="title-text">VishalArepalliDB: ~</div>
+      <div id="title-right">MySQL 8.0.36 | UTF-8</div>
+    </div>
+
+    <!-- Terminal Body -->
+    <div id="terminal" role="main" aria-label="MySQL Terminal">
+      <div id="output"></div>
+      <div id="input-line">
+        <span class="prompt">mysql&gt;&nbsp;</span>
+        <div id="input-wrapper">
+          <span id="input-display"></span><span class="cursor" id="cursor">█</span>
+          <input
+            type="text"
+            id="cmd-input"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-label="Command input"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Keyboard Shortcuts -->
+    <div id="mobile-shortcuts">
+      <button class="shortcut-btn" data-cmd="HELP">HELP</button>
+      <button class="shortcut-btn" data-cmd="ABOUT">ABOUT</button>
+      <button class="shortcut-btn" data-cmd="SKILLS">SKILLS</button>
+      <button class="shortcut-btn" data-cmd="PROJECTS">PROJECTS</button>
+      <button class="shortcut-btn" data-cmd="CERTIFICATIONS">CERTIFICATIONS</button>
+      <button class="shortcut-btn" data-cmd="CONTACT">CONTACT</button>
+      <button class="shortcut-btn" data-cmd="RESUME">RESUME</button>
+      <button class="shortcut-btn" data-cmd="CLEAR">CLEAR</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
